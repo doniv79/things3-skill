@@ -167,3 +167,21 @@ Format the output for the user.
 
 **Constraints:**
 - You MUST run: `osascript -l JavaScript ~/.kiro/skills/things3/scripts/get_tags.js`
+
+---
+
+## Workflow: Maintain This Skill
+
+Use when a script fails or needs a change. This skill is a public git repo: https://github.com/doniv79/things3-skill
+
+**Constraints:**
+- You MUST edit scripts in the repo clone at `~/Documents/things3-skill` — `~/.kiro/skills/things3` is a symlink to it, so the fix applies to every vault at once
+- You MUST NOT copy scripts into a vault or hardcode vault paths, because that recreates the drift this repo exists to prevent
+- You MUST keep scripts and docs free of personal data (task names, account details, emails) because the repo is public
+- After a change, you MUST run the read-only scripts to confirm nothing broke: `get_today.js`, `get_tags.js`, `get_projects.js`, `get_list.js "Inbox"`
+- You MUST test write scripts (create, complete, move, schedule, update, delete) only on a throwaway task you create for the test and delete afterward — never on the user's real tasks
+- You SHOULD add a short comment above any non-obvious fix explaining why (see `localDate()` in `schedule_task.js`)
+- You MUST commit and push after a verified change: `git -C ~/Documents/things3-skill commit -am "<what and why>" && git -C ~/Documents/things3-skill push`
+- You MUST NOT change the repo's git author (set repo-locally to a GitHub noreply address); the user's global git email is a work address
+- The remote is SSH (`git@github.com:doniv79/things3-skill.git`) and the default `github.com` SSH key authenticates as `doniv79`. If the push fails on auth, check `ssh -T git@github.com` and tell the user — do not switch remotes or keys
+- New machine setup: `git clone https://github.com/doniv79/things3-skill.git ~/Documents/things3-skill && ln -s ~/Documents/things3-skill ~/.kiro/skills/things3`
