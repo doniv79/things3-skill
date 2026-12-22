@@ -30,7 +30,8 @@ Read and manage tasks in Things 3 through Cultured Code's official local MCP ser
 Every write needs an item id. Use this procedure whenever the user names an item instead of giving an id from an earlier read.
 
 **Constraints:**
-- You MUST call `FindItems {types:["to-do"], title:"<text>"}` (for projects, `types:["project"]`). It matches substrings ignoring case and returns open items only by default
+- You MUST call `FindItems {types:["to-do"], title:"<text>"}` (for projects, `types:["project"]`). It matches substrings ignoring case and leaves out completed items by default, but it does return items in the Trash
+- You MUST drop results that carry `trashed:true` before applying the rules below, unless the user asked about the Trash, because acting on a trashed item surprises the user
 - When exactly one result's title equals the text (ignoring case), you MUST use it
 - When 2+ results have exactly that title, you MUST list them with their project and `when` and ask which one, because duplicate titles are common
 - When there is no exact match and 2+ substring matches, you MUST list them and ask

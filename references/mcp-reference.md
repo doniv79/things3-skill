@@ -39,7 +39,7 @@ The server has 23 tools. This skill uses four of them: `GetListContents`, `FindI
 - A to-do's `list-id` is its project or area. A to-do under a project heading carries both `list-id` (the project) and `heading-id`.
 - Projects come back without their to-dos; read a project with `GetListContents {list:{type:"project", id}}`.
 - Results come in pages. While `nextCursor` is returned, call again with `{cursor:"<nextCursor>"}` to get the rest.
-- `FindItems` returns open items unless `status` is given; with `completion-date` it returns completed and canceled ones.
+- `FindItems` leaves out completed and canceled items unless `status` is given (with `completion-date` it returns them). It **does** return items in the Trash (they carry `trashed:true`; probed 2026-12-22), so drop those when looking up an item by name.
 
 ## Gotchas
 
