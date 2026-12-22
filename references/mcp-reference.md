@@ -26,7 +26,7 @@ The server has 23 tools. This skill uses four of them: `GetListContents`, `FindI
 | Move to Anytime / Someday / This Evening | update `{when:"anytime"}` / `{when:"someday"}` / `{when:"evening"}` |
 | Move to a project | update `{"list-id":"<project id>"}` |
 | Move to Logbook | update `{completed:true}` |
-| Move to Trash / Delete | update `{trashed:true}` |
+| Move to Trash / Delete | update `{trashed:true}`, only after the user confirms the exact title (see SKILL.md Delete Task) |
 | Schedule | update `{when:"2027-01-20"}` or `{when:"2027-01-20@09:00"}` for a reminder |
 | Update | update `{title}`, `{notes}`, `{"append-notes"}`, `{deadline:"2027-02-01"}`, `{deadline:""}`, `{tags:[...]}`, `{"add-tags":[...]}` |
 | Delete permanently | `DeleteItems {items:[{type:"to-do", id:"<id>"}], dryRun:true}`, then without `dryRun` after the user confirms |

@@ -16,7 +16,7 @@ Read and manage tasks in Things 3 through Cultured Code's official local MCP ser
 **Constraints:**
 - Things for Mac 3.26 or later must be installed and running
 - The agent MUST have the `things` MCP server (`/Applications/Things3.app/Contents/MacOS/thingscli mcp`). Check that its tools (`GetListContents`, `FindItems`, `CreateOrUpdateItems`) are available before the first call
-- If the `things` tools are not available, you MUST stop and tell the user: "The Things MCP server isn't set up in this agent. Add it with `kiro-cli mcp add --name things --scope global --command /Applications/Things3.app/Contents/MacOS/thingscli --args mcp` (or `--agent <name>` for one agent), then start a new chat." You MUST NOT fall back to `osascript`, Things' database or `things:///` URL links, because Cultured Code supports only its official servers and direct database access has corrupted users' data
+- If the `things` tools are not available, you MUST stop and tell the user: "The Things MCP server isn't available in this agent. If it's already set up, make sure Things is running and start a new chat. Otherwise add it with `kiro-cli mcp add --name things --scope global --command /Applications/Things3.app/Contents/MacOS/thingscli --args mcp` (or `--agent <name>` for one agent), then start a new chat." You MUST NOT fall back to `osascript`, Things' database or `things:///` URL links, because Cultured Code supports only its official servers and direct database access has corrupted users' data
 - Read tools are usually auto-approved; write tools (`CreateOrUpdateItems`, `DeleteItems`) ask for approval. That approval prompt is not the user's confirmation for a delete (see Delete)
 
 ## Parameters
@@ -173,9 +173,9 @@ Use when the skill misbehaves or needs a change. This skill is a public git repo
 - You MUST NOT copy the skill into a vault or hardcode vault paths, because that recreates the drift this repo exists to prevent
 - You MUST keep the skill and docs free of personal data (task names, account details, emails) because the repo is public
 - After a change, you MUST run the read calls to confirm nothing broke: `GetListContents` for `today`, `inbox`, `tags` and `all-projects`
-- You MUST test writes only on a throwaway to-do you create for the test and delete afterward — never on the user's real tasks. Use `dryRun:true` to check a call's shape without changing anything
+- You MUST test writes only on a throwaway to-do you create for the test and move to the Trash afterward — never on the user's real tasks. Tell the user it is in the Trash; remove it permanently with DeleteItems (dryRun first) only after the user's go-ahead. Use `dryRun:true` to check a call's shape without changing anything
 - You SHOULD add a short note in references/mcp-reference.md for any non-obvious workaround, explaining why
-- You MUST commit after a verified change, and MUST push only after the user's go-ahead, because the repo is public: `git -C ~/Documents/things3-skill commit -am "<what and why>"`, then `git -C ~/Documents/things3-skill push`
+- You MUST commit after a verified change, and MUST push only after the user's go-ahead, because the repo is public: `git -C ~/Documents/things3-skill add -A && git -C ~/Documents/things3-skill commit -m "<what and why>"`, then `git -C ~/Documents/things3-skill push`
 - You MUST NOT change the repo's git author (set repo-locally to a GitHub noreply address); the user's global git email is a work address
 - The remote is SSH (`git@github.com:doniv79/things3-skill.git`) and the default `github.com` SSH key authenticates as `doniv79`. If the push fails on auth, check `ssh -T git@github.com` and tell the user — do not switch remotes or keys
 - New machine setup: `git clone https://github.com/doniv79/things3-skill.git ~/Documents/things3-skill && ln -s ~/Documents/things3-skill ~/.kiro/skills/things3`, then add the `things` MCP server (see Prerequisites)
